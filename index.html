@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>منبّه الدواء والعادات • تحدي صحي • اختبار رد الفعل</title>
+    <link rel="icon" href="./img/favicon.png" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <div class="title">منبّه الدواء والعادات</div>
+          <div class="muted">
+            أضف تذكيراً يومياً أو أسبوعياً أو كل عدة ساعات.
+          </div>
+        </div>
+        <div class="actions">
+          <button id="askPerm" class="btn btn-ok">تفعيل الإشعارات</button>
+          <button id="exportBtn" class="btn">تصدير</button>
+          <button id="importBtn" class="btn">استيراد</button>
+          <button id="panicBtn" class="panic-btn">🚨 اتصال بالإسعاف</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>إضافة/تعديل تذكير</h2>
+          <form id="reminderForm">
+            <input type="hidden" id="remId" />
+            <label>العنوان*</label>
+            <input
+              id="title"
+              type="text"
+              placeholder="مثال: دواء الضغط / شرب الماء"
+              required
+            />
+
+            <div class="row">
+              <div>
+                <label>النوع</label>
+                <select id="type">
+                  <option value="med">دواء</option>
+                  <option value="habit">عادة</option>
+                </select>
+              </div>
+              <div>
+                <label>الجرعة (اختياري للدواء)</label>
+                <input id="dose" type="text" placeholder="مثال: 1 قرص" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>وقت التذكير*</label>
+                <input id="time" type="time" required />
+              </div>
+              <div>
+                <label>تاريخ البدء</label>
+                <input id="startDate" type="date" />
+              </div>
+            </div>
+
+            <label>التكرار*</label>
+            <select id="repeat" required>
+              <option value="daily">يومي</option>
+              <option value="weekly">أسبوعي (اختر الأيام)</option>
+              <option value="everyXh">كل X ساعات</option>
+            </select>
+
+            <div id="weeklyDays" class="days" hidden></div>
+
+            <div id="everyX" class="row" hidden>
+              <div>
+                <label>كل كم ساعة؟</label>
+                <input id="xHours" type="number" min="1" value="6" />
+              </div>
+              <div>
+                <label>عدد المرات يومياً (اختياري)</label>
+                <input
+                  id="perDay"
+                  type="number"
+                  min="1"
+                  placeholder="مثال: 3"
+                />
+              </div>
+            </div>
+
+            <label>ملاحظات</label>
+            <textarea
+              id="notes"
+              placeholder="تفاصيل إضافية أو تعليمات الطبيب"
+            ></textarea>
+
+            <div class="row" style="margin-top: 8px">
+              <div class="muted">تشغيل صوت عند التذكير</div>
+              <label class="row" style="gap: 8px; align-items: center">
+                <input id="soundOn" type="checkbox" checked />
+                <span>مفعّل</span>
+              </label>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="row">
+              <button class="btn btn-brand" type="submit">حفظ التذكير</button>
+              <button class="btn" type="button" id="resetForm">
+                تفريغ الحقول
+              </button>
+            </div>
+
+            <div class="note">
+              يعمل التذكير طالما التبويب مفتوح. اسمح بالإشعارات للحصول على
+              تنبيهات نظامية.
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>قائمة التذكيرات</h2>
+          <div id="list" class="list"></div>
+          <div id="empty" class="empty" hidden>
+            لا يوجد تذكيرات بعد. أضف أول تذكير من النموذج.
+          </div>
+        </section>
+      </div>
+
+      <section class="challenge card">
+        <h2>💡 تحدي نفسك</h2>
+        <p class="desc">
+          اختبر وعيك الصحي: جاوب على الأسئلة وشوف نتيجتك (20 سؤال)
+        </p>
+
+        <div id="quizBox">
+          <p id="question"></p>
+          <div class="options" id="options"></div>
+          <p id="feedback"></p>
+          <button id="nextBtn" hidden>➡️ التالي</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>⏱️ اختبار سرعة رد الفعل</h2>
+        <p class="lead">
+          اضغط "ابدأ" — انتظر التحويل للأخضر — اضغط بسرعة. اختصارات: Space
+        </p>
+
+        <div
+          id="stage"
+          class="stage idle"
+          tabindex="0"
+          role="button"
+          aria-live="polite"
+        >
+          اضغط ابدأ للبدء
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn primary">ابدأ</button>
+          <button id="resetBtn" class="btn ghost">إعادة تعيين النتائج</button>
+          <label class="muted" style="margin-inline-start: auto"
+            >اختصارات: <b>Space</b></label
+          >
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            أسرع: <b id="best">—</b><span class="muted"> ملّي ثانية</span>
+          </div>
+          <div class="stat">
+            متوسط: <b id="avg">—</b><span class="muted"> ملّي ثانية</span>
+          </div>
+          <div class="stat">
+            محاولات: <b id="count">0</b><span class="muted"> مرة</span>
+          </div>
+        </div>
+
+        <div class="list" id="history" aria-label="سجل النتائج">
+          <div class="muted">لا توجد نتائج بعد — ابدأ الاختبار.</div>
+        </div>
+      </section>
+    </div>
+
+    <audio id="ding" preload="auto">
+      <source src="alarm-2-375697.mp3" type="audio/mp3" />
+    </audio>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,374 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap");
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+}
+html,
+body {
+    height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+  background: linear-gradient(180deg, #071025 0%, #0b1220 100%);
+  color: #e5e7eb;
+  padding: 16px;
+}
+.container {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+/* Header */
+header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.title {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #16233a;
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 10px 20px rgba(0, 0, 0, 0.15);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Panic button */
+.panic-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 700;
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card */
+.card {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.note {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 8px;
+}
+
+/* Form */
+label {
+  display: block;
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 10px 4px 6px;
+}
+input[type="text"],
+input[type="time"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0c162a;
+  color: #e5e7eb;
+  outline: none;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+  border-color: #21406e;
+}
+.textarea {
+  min-height: 72px;
+}
+
+/* chips */
+.days {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.chip {
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #0c162a;
+  cursor: pointer;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+.chip.active {
+  background: #1e3a8a;
+  border-color: #3b82f6;
+}
+
+/* list reminders */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 12px;
+  background: #0c1526;
+}
+.item h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.meta {
+  font-size: 12px;
+  color: #9ca3af;
+}
+.badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.badge {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #132544;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    height: fit-content;
+}
+
+/* controls / toggle */
+.controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.toggle {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #27364f;
+  position: relative;
+  outline: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.toggle:checked {
+  background: #1d8348;
+}
+.toggle:before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.2s;
+}
+.toggle:checked:before {
+  transform: translateX(-20px);
+}
+
+/* small helpers */
+.sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 10px 0;
+  border-radius: 4px;
+}
+.empty {
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  padding: 24px;
+  border-radius: 14px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+/* Challenge (Quiz) */
+.challenge {
+  background: transparent;
+  padding: 14px;
+}
+.challenge .desc {
+  margin-bottom: 12px;
+  color: #9ca3af;
+}
+.options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.options button {
+  flex: 1 1 calc(50% - 10px);
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #374151;
+  color: #fff;
+  cursor: pointer;
+}
+.options button:hover {
+  background: #4b5563;
+}
+#feedback {
+  margin-top: 8px;
+  font-weight: 700;
+}
+#feedback.ok {
+  color: #10b981;
+}
+#feedback.wrong {
+  color: #ef4444;
+}
+#nextBtn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Reaction test */
+.lead {
+  color: #9aa5b1;
+  margin: 0 0 12px;
+}
+.stage {
+  height: 160px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+  user-select: none;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: background 0.12s, color 0.12s;
+}
+.stage.idle {
+  background: #0b1220;
+  color: #e6eef8;
+}
+.stage.wait {
+  background: rgba(239, 68, 68, 0.13);
+  color: #ef4444;
+}
+.stage.go {
+  background: #10b981;
+  color: #052014;
+}
+.controls .btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn.primary {
+  background: #2563eb;
+  color: #fff;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #ffffff12;
+  color: #e5e7eb;
+}
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.stat {
+  background: #07131a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 130px;
+}
+.stat b {
+  display: block;
+  font-size: 20px;
+}
+.list {
+  margin-top: 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #061018;
+  padding: 8px;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+.muted {
+  color: #9aa5b1;
+}
+
+/* responsive */
+@media (max-width: 480px) {
+  .stage {
+    height: 140px;
+    font-size: 18px;
+  }
+  .stat {
+    min-width: 120px;
+  }
+}
